@@ -13,6 +13,8 @@
     return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
   };
   const D = '2026-11-18';
+  // reset()은 화면을 다시 그리며 시작일을 '오늘'로 잡을 수 있으므로, 테스트 기준일로 시작일을 고정한다
+  const resetAt = iso => { A.reset(); A.setDate(iso); A.state().words.start = iso; };
 
   /* ===== 1. 단어 데이터 2,000 (초등 800 + 중등 1,200) ===== */
   const L = W.all();
@@ -27,7 +29,7 @@
   ok('뜻에 정답 스펠링 노출 없음', L.every(w => w.meaning.indexOf(w.word) < 0));
 
   /* ===== 2. 하루 7단어 · 286일 ===== */
-  A.reset(); A.setDate(D);
+  resetAt(D);
   ok('286일', W.days === 286, W.days);
   ok('하루 7개', W.perDay === 7, W.perDay);
   ok('시작일 = 1일차', W.lessonOf(D) === 1, W.lessonOf(D));
@@ -54,7 +56,7 @@
      W.checkWord('AN', { word: 'a / an', accept: ['a', 'an', 'a/an'] }));
 
   /* ===== 4. 오늘의 7문제 · 코인 ===== */
-  A.reset(); A.setDate(D);
+  resetAt(D);
   let S = S0();
   const list = W.ofDate(D);
   ok('시작 코인 0', A.Logic.balance(S) === 0, A.Logic.balance(S));

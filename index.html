@@ -312,6 +312,84 @@ input{font:inherit}
 .wdact{flex:0 0 auto;font-size:12px;color:var(--primary-2);background:var(--lav);border-radius:999px;padding:7px 11px;
   font-family:'Jua','Gowun Dodum',sans-serif}
 .wbanner{width:100%;text-align:left}
+/* ---------- 🌧️ 단어 비 게임 ---------- */
+.rain-hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 20px 16px;margin-bottom:14px;color:#fff;
+  background:linear-gradient(160deg,#8E7FF0 0%,#6A59D4 55%,#5A8FE6 100%);box-shadow:0 18px 32px -16px rgba(108,92,196,.9)}
+.rain-hero::after{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-90px;border-radius:50%;background:rgba(255,255,255,.16)}
+.rain-hero h2{position:relative;font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-size:24px;letter-spacing:-.3px;line-height:1.2}
+.rain-hero p{position:relative;font-size:13px;font-weight:750;line-height:1.55;margin-top:6px;opacity:.96;padding-right:74px}
+.rh-kkyu{position:absolute;right:12px;bottom:-8px;width:80px;height:80px;filter:drop-shadow(0 6px 10px rgba(40,30,90,.25))}
+.rain-hero-deco{position:relative;height:56px;margin:12px 0 0;pointer-events:none}
+.rain-hero-deco span{position:absolute;font-family:'Jua','Gowun Dodum',sans-serif;font-size:15px;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.94);color:#5B4BC0;box-shadow:0 8px 14px -8px rgba(30,20,90,.6);animation:rainFloat 2.6s ease-in-out infinite}
+.rain-hero-deco .d1{left:2%;top:2px;color:#12876E;animation-delay:0s}
+.rain-hero-deco .d2{left:34%;top:22px;animation-delay:.5s}
+.rain-hero-deco .d3{left:66%;top:0;color:#C2557A;animation-delay:1s}
+@keyframes rainFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.rain-steps{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px}
+.rain-step{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#FBFAFF;border:1.5px solid #F1ECFA;
+  font-size:13.5px;font-weight:750;line-height:1.4}
+.rain-step .n{width:28px;height:28px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:var(--lav);
+  color:var(--primary-2);font-family:'Jua','Gowun Dodum',sans-serif;font-size:13px}
+.rain-pool{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:14px;background:#F3F0FE;color:#6555C7;
+  font-size:12.5px;font-weight:750;line-height:1.45;margin-bottom:12px}
+.rain-hud{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);padding:11px 14px 9px;margin-bottom:10px}
+.rh-row{display:flex;align-items:center;gap:8px}
+.rh-prog{display:flex;align-items:baseline;gap:3px;flex:0 0 auto}
+.rh-num{font-family:'Jua','Gowun Dodum',sans-serif;font-size:24px;line-height:1;color:var(--primary-2);font-variant-numeric:tabular-nums}
+.rh-slash{font-size:12px;font-weight:800;color:#A79DC4}
+.rh-mid{flex:1;min-width:36px}
+.rain-bar i{background:linear-gradient(90deg,#FFD08A,#FF9F5A)}
+.rh-lv{flex:0 0 auto;font-size:11px;font-weight:850;color:#6555C7;background:var(--lav);border-radius:999px;padding:6px 9px;
+  white-space:nowrap;font-variant-numeric:tabular-nums;font-family:'Jua','Gowun Dodum',sans-serif}
+.chip.rh-quit{font-size:11.5px;padding:6px 10px;min-height:30px}
+.rh-note{font-size:11px;font-weight:700;color:#A79FBF;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rain-stage{position:relative;height:min(60vh,500px);min-height:400px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,#DDD5FF 0%,#EAE4FF 38%,#E6F7F1 78%,#D7F3E8 100%);
+  border:1.5px solid #E2DAF9;box-shadow:var(--shadow);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rcloud{position:absolute;font-size:30px;opacity:.55;pointer-events:none;filter:saturate(.7)}
+.rcloud.c1{left:6%;top:8px}
+.rcloud.c2{right:8%;top:34px;font-size:24px;opacity:.45}
+.rcloud.c3{left:42%;top:64px;font-size:20px;opacity:.35}
+.rain-msg{position:absolute;left:50%;top:12px;transform:translate(-50%,-8px) scale(.9);z-index:8;
+  font-family:'Jua','Gowun Dodum',sans-serif;font-size:20px;padding:7px 16px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;white-space:nowrap}
+.rain-msg.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.rain-msg.ok{background:#E7FAF2;color:#0F9A7B;box-shadow:0 8px 16px -10px rgba(15,154,123,.8)}
+.rain-msg.bad{background:#FFEDEA;color:#E05555;box-shadow:0 8px 16px -10px rgba(224,85,85,.8)}
+.rain-drop{position:absolute;top:0;left:50%;display:block;max-width:44%;padding:9px 13px;border-radius:999px;
+  font-family:'Jua','Gowun Dodum',sans-serif;font-size:18px;line-height:1.12;letter-spacing:.1px;white-space:nowrap;
+  color:#4F41B5;background:linear-gradient(160deg,#FFFFFF,#F3F0FF);border:2px solid #D9CDF8;
+  box-shadow:0 10px 16px -10px rgba(90,72,180,.85);will-change:transform;touch-action:manipulation;
+  transform:translate(-50%,-80px);z-index:3}
+.rain-drop:active{filter:brightness(.97)}
+.rain-drop.col1{color:#0F8F72;border-color:#BFEBDD;background:linear-gradient(160deg,#FFFFFF,#EFFBF6)}
+.rain-drop.col2{color:#3B6EC9;border-color:#C6DBFB;background:linear-gradient(160deg,#FFFFFF,#EEF5FF)}
+.rain-drop.col3{color:#C2557A;border-color:#F8CFDC;background:linear-gradient(160deg,#FFFFFF,#FFF1F5)}
+.rain-drop .rw{display:block;pointer-events:none}
+.rain-drop.long{font-size:15.5px;padding:10px 12px}
+.rain-drop.xlong{font-size:13.5px;padding:10px 10px}
+.rain-drop.pop{z-index:6}
+.rain-drop.pop .rw{animation:rainPop .3s ease-out forwards}
+@keyframes rainPop{0%{transform:scale(1)}45%{transform:scale(1.22) rotate(-2deg)}100%{transform:scale(.3);opacity:0}}
+.rain-drop.wrong{border-color:#FFBDB3;background:#FFF3F0;z-index:5}
+.rain-drop.wrong .rw{animation:rainShake .38s;color:#E05555}
+@keyframes rainShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.rain-drop.gone{display:none}
+.rain-ground{position:absolute;left:0;right:0;bottom:0;z-index:4;min-height:112px;padding:9px 16px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  background:linear-gradient(180deg,#C9F1E3 0%,#B4EBD8 100%);border-top:3px solid #8FDFC4;
+  border-radius:26px 26px 0 0;box-shadow:0 -12px 24px -18px rgba(31,169,139,.8)}
+.rain-gcap{font-size:11.5px;font-weight:850;color:#2B9C80;letter-spacing:.1px}
+.rain-meaning{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-size:clamp(22px,6.6vw,28px);line-height:1.2;
+  color:#1B7D66;letter-spacing:-.2px;word-break:keep-all;max-width:100%}
+.rain-meaning.sm{font-size:clamp(19px,5.6vw,24px)}
+.rain-meaning.xs{font-size:clamp(16px,4.8vw,20px)}
+.rain-meaning.xxs{font-size:clamp(14px,4.1vw,17px);line-height:1.28}
+.rain-tip{font-size:11.5px;font-weight:750;color:#A79FBF;text-align:center;margin:10px 4px 0;line-height:1.45}
+.rain-dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.rain-dots i{width:16px;height:16px;border-radius:50%;background:#EFEAF9}
+.rain-dots i.on{background:linear-gradient(150deg,#63D6B4,#2FBF9B)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
 </head>
@@ -2554,7 +2632,7 @@ var Logic = {
     var ds = weekDates(mon), total = 0;
     for (var i = 0; i < S.ledger.length; i++){
       var e = S.ledger[i];
-      if (ds.indexOf(e.dateKey) >= 0 && (e.type === 'daily' || e.type === 'weekly' || e.type === 'words')) total += e.amount;
+      if (ds.indexOf(e.dateKey) >= 0 && (e.type === 'daily' || e.type === 'weekly' || e.type === 'words' || e.type === 'rain')) total += e.amount;
     }
     return total;
   }
@@ -2683,11 +2761,16 @@ function render(){
     if (view === 'today') root.innerHTML = viewToday(today);
     else if (view === 'week') root.innerHTML = viewWeek(today);
     else if (view === 'words') root.innerHTML = viewWords(today);
+    else if (view === 'rain') root.innerHTML = viewRain(today);
     else root.innerHTML = viewWallet(today);
   }
+  // 단어 비 게임 놀이터를 떠나 있으면 낙하를 멈춘다
+  if (view !== 'rain' && rain.phase === 'play') rainLeave();
   renderTabs();
   renderSheet();
   save();
+  // 단어 비 게임: 놀이 중이면 떨어지는 단어 위치를 다시 잡는다
+  if (view === 'rain' && rain.phase === 'play') rainBind();
 
   // 영단어 퀴즈 입력칸 포커스 · 오답 흔들기
   if (view === 'words' && wmode === 'quiz'){
@@ -2712,6 +2795,7 @@ function renderTabs(){
   var items = [
     { v: 'today',  i: '🏠', t: '오늘' },
     { v: 'words',  i: '📚', t: '영단어' },
+    { v: 'rain',   i: '🌧️', t: '단어 비' },
     { v: 'week',   i: '🗓️', t: '이번 주' },
     { v: 'wallet', i: '🪙', t: '코인' }
   ];
@@ -2786,6 +2870,12 @@ function viewToday(today){
              : '<b>오늘의 영단어 ' + wordsOfDate(today).length + '개</b> · ' + lessonOf(today) + '일차 · ' + stageLabel(lessonOf(today)) + ' · 다 맞히면 코인 +1') +
       '</span></button>';
   }
+
+  // 오늘의 단어 비 게임 안내
+  out += '<button class="banner wbanner" style="margin:0 0 14px" data-act="tab" data-view="rain">🌧️ <span>' +
+    (rainCoinTaken(today) ? '<b>오늘의 단어 비 게임 완료!</b> 한 번 더 놀러 가기'
+                          : '<b>단어 비 게임</b> · 떨어지는 영어 단어 잡기 · 10개 맞히면 코인 +1') +
+    '</span></button>';
 
   // 오늘의 미션
   var title = isToday ? '오늘의 미션' : longDate(cursor) + ' 미션';
@@ -3191,7 +3281,11 @@ function viewWords(today){
 
   if (wmode === 'quiz') return head + wordQuizHTML(date, today);
   if (wmode === 'result') return head + wordResultHTML(date, today);
-  return head + wordCardsHTML(date, today) + wordListHTML(date, today) + wordReviewHTML(today);
+  var rainBanner = '<button class="banner wbanner" style="margin:0 0 14px" data-act="tab" data-view="rain">🌧️ <span>' +
+    (rainCoinTaken(today) ? '<b>단어 비 게임</b> · 오늘 게임 코인 완료! 한 번 더 놀러 가기'
+                          : '<b>단어 비 게임</b> · 오늘 공부한 단어로 떨어지는 단어 잡기 · 10개 맞히면 코인 +1') +
+    '</span></button>';
+  return head + rainBanner + wordCardsHTML(date, today) + wordListHTML(date, today) + wordReviewHTML(today);
 }
 
 function wordListHTML(date, today){
@@ -3343,6 +3437,495 @@ function wordReviewHTML(today){
         '<span class="wds">' + (d.done ? total + '문제 완료' : wordCorrectCount(k) + '/' + total + ' 맞힘') + (d.coin ? ' · 코인 +1' : '') + '</span></span>' +
         '<span class="wdact">복습</span></button>';
     }).join('') +
+  '</section>';
+}
+
+/* ========================================================================
+   🌧️ 단어 비 게임 — 공부한 단어로 떨어지는 영어 단어 잡기
+   · 바닥(ground)에 한글 뜻, 하늘에서 영어 단어 3~4개가 떨어짐
+   · 정답을 누르면 +1점(다음 문제) · 틀리면 '아깝다!' 하고 계속
+   · 점수가 오를수록 낙하 속도가 빨라짐(1단계 12초 → 10단계 4.4초)
+   · 10개를 맞히면 성공 · 하루 한 번 코인 +1(기존 코인 장부에 type:'rain')
+   ======================================================================== */
+var RAIN_WIN = 10;
+var RAIN_FALL_SECONDS = [12, 10.8, 9.7, 8.7, 7.8, 7.0, 6.3, 5.6, 5.0, 4.4];
+var RAIN_GAP = 62;         // 뒤쪽 줄이 위에서 출발하는 간격(px)
+var RAIN_DEF_STAGE_H = 480; // 레이아웃을 잴 수 없을 때(테스트) 쓰는 기본값
+var RAIN_DEF_GROUND_H = 112;
+
+var rain = {
+  phase: 'ready',          // ready | play | win | fail
+  score: 0, wrong: 0, qi: 0,
+  targets: [], pool: [], studiedCount: 0, supplemented: 0,
+  options: [], removed: {}, progress: 0, locked: false,
+  dom: [], metrics: { groundTop: 368, gap: RAIN_GAP, stageH: RAIN_DEF_STAGE_H },
+  rafId: 0, lastTs: 0, msgTimer: 0,
+  coinWon: false, coinAlready: false
+};
+
+function rainShuffle(a){
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+// 공부한(한번이라도 맞힌 · 완료한) 날의 단어 모음 — 최근 날짜부터
+function rainStudiedWords(){
+  var out = [], seen = {};
+  if (!S.words || !S.words.days || typeof S.words.days !== 'object') return out;
+  var dates = Object.keys(S.words.days).sort().reverse();
+  for (var a = 0; a < dates.length; a++){
+    var date = dates[a], d = S.words.days[date];
+    if (!d || typeof d !== 'object') continue;
+    var lesson = Number(d.lesson) || lessonOf(date);
+    var list = wordsOfLesson(lesson);
+    for (var i = 0; i < list.length; i++){
+      if (!(!!d.done || (d.correct && d.correct[i]))) continue;
+      var w = list[i];
+      var key = String(w.word).toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push({ word: w.word, meaning: w.meaning, stage: w.stage, lesson: lesson });
+    }
+  }
+  return out;
+}
+
+// 게임에 쓸 단어 목록: 공부한 단어 우선 · 10개가 안 되면 초등 기본 단어로 보충
+function rainPoolInfo(){
+  var studied = rainStudiedWords();
+  var pool = studied.slice();
+  var supplemented = 0;
+  if (pool.length < RAIN_WIN){
+    var seen = {};
+    pool.forEach(function(w){ seen[String(w.word).toLowerCase()] = 1; });
+    var extra = [];
+    for (var i = 0; i < WORD_LIST.length; i++){
+      var w = WORD_LIST[i];
+      if (w.stage !== 0) continue;
+      if (seen[String(w.word).toLowerCase()]) continue;
+      extra.push(w);
+    }
+    extra = rainShuffle(extra);
+    for (var j = 0; j < extra.length && pool.length < RAIN_WIN; j++){
+      pool.push({ word: extra[j].word, meaning: extra[j].meaning, stage: 0, fallback: true });
+      supplemented++;
+    }
+  }
+  return { pool: pool, studiedCount: studied.length, supplemented: supplemented };
+}
+
+function rainPoolNote(info){
+  info = info || rainPoolInfo();
+  if (!info.studiedCount){
+    return '아직 공부한 단어가 없어서 초등 기본 단어 ' + info.pool.length + '개로 준비했어요';
+  }
+  if (info.supplemented > 0){
+    return '공부한 단어 ' + info.studiedCount + '개 + 기본 단어 ' + info.supplemented + '개 보충';
+  }
+  return '공부한 단어 ' + info.studiedCount + '개로 도전! (10개를 골라 나와요)';
+}
+function rainRoundNote(){
+  if (!rain.studiedCount) return '초등 기본 단어 ' + rain.pool.length + '개로 놀고 있어요';
+  if (rain.supplemented > 0) return '공부한 단어 ' + rain.studiedCount + '개 + 기본 단어 ' + rain.supplemented + '개 보충';
+  return '공부한 단어 ' + rain.studiedCount + '개 중 10개';
+}
+
+// 오늘 게임 코인을 이미 받았는지
+function rainCoinTaken(date){
+  for (var i = 0; i < S.ledger.length; i++){
+    var e = S.ledger[i];
+    if (e.type === 'rain' && e.dateKey === date) return true;
+  }
+  return false;
+}
+
+// 10개 완성 → 코인 +1 (하루 한 번만 · 기존 코인 장부에 함께 기록)
+function rainAward(date){
+  if (date !== todayISO()) return false;
+  if (rainCoinTaken(date)) return false;
+  S.ledger.push({ id: uid(), at: stampNow(), type: 'rain', amount: 1,
+                  label: '단어 비 게임 10개 완성', dateKey: date });
+  return true;
+}
+
+function rainLevel(){ return Math.min(RAIN_WIN, Math.max(1, rain.score + 1)); }
+function rainFallSeconds(level){
+  level = Math.max(1, Math.min(RAIN_WIN, Number(level) || rainLevel()));
+  return RAIN_FALL_SECONDS[level - 1];
+}
+function rainOptionCount(level){ return (Number(level) || rainLevel()) <= 4 ? 3 : 4; }
+
+function rainMeanClass(m){
+  var n = String(m || '').length;
+  if (n <= 8) return '';
+  if (n <= 14) return ' sm';
+  if (n <= 22) return ' xs';
+  return ' xxs';
+}
+
+// 다음 문제의 떨어지는 단어들 구성(정답 1 + 오답 2~3)
+function rainPrepareWave(){
+  var target = rain.targets[rain.qi];
+  if (!target){ rain.options = []; return; }
+  var level = rainLevel();
+  var want = rainOptionCount(level);
+  var opts = [{ word: target.word, meaning: target.meaning, correct: true }];
+  var tkey = String(target.word).toLowerCase();
+  var tmean = normAns(target.meaning);
+  var cands = [];
+  for (var c = 0; c < rain.pool.length; c++){
+    var w = rain.pool[c];
+    if (String(w.word).toLowerCase() === tkey) continue;
+    if (normAns(w.meaning) === tmean) continue;
+    cands.push(w);
+  }
+  cands = rainShuffle(cands);
+  for (var k = 0; k < cands.length && opts.length < want; k++){
+    var dup = false;
+    for (var j = 0; j < opts.length; j++) if (String(opts[j].word).toLowerCase() === String(cands[k].word).toLowerCase()) dup = true;
+    if (dup) continue;
+    opts.push({ word: cands[k].word, meaning: cands[k].meaning, correct: false });
+  }
+  opts = rainShuffle(opts);
+  // 줄 배치: 3개 → 앞줄 2 + 뒷줄 1 · 4개 → 앞줄 2 + 뒷줄 2
+  var n = opts.length;
+  var front = Math.ceil(n / 2);
+  var r0 = 0, r1 = 0;
+  for (var i = 0; i < n; i++){
+    var row = i < front ? 0 : 1;
+    var kcount = row === 0 ? front : (n - front);
+    var slot = row === 0 ? r0++ : r1++;
+    var jitter = kcount > 1 ? (Math.random() - 0.5) * 4 : 0;
+    var center = ((slot + 0.5) / kcount) * 100 + jitter;
+    opts[i].row = row;
+    opts[i].left = Math.round(center * 10) / 10;
+  }
+  rain.options = opts;
+  rain.removed = {};
+  rain.progress = 0;
+}
+
+function rainStart(){
+  if (!wordsReady()){ toast('단어장을 불러오지 못했어요'); return; }
+  var info = rainPoolInfo();
+  rain.pool = info.pool;
+  rain.studiedCount = info.studiedCount;
+  rain.supplemented = info.supplemented;
+  rain.targets = rainShuffle(info.pool.slice()).slice(0, RAIN_WIN);
+  if (rain.targets.length < RAIN_WIN){ toast('단어가 부족해요'); return; }
+  rain.score = 0; rain.wrong = 0; rain.qi = 0;
+  rain.phase = 'play'; rain.locked = false; rain.progress = 0;
+  rain.coinWon = false; rain.coinAlready = false; rain.removed = {}; rain.dom = [];
+  rain.msgTimer = 0;
+  view = 'rain';
+  rainPrepareWave();
+  render();
+  rainStartLoop();
+}
+
+function rainQuit(){
+  rainStopLoop();
+  rain.phase = 'ready'; rain.locked = false; rain.progress = 0;
+  rain.options = []; rain.dom = []; rain.removed = {};
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function rainHome(){
+  rainStopLoop();
+  rain.phase = 'ready'; rain.locked = false; rain.progress = 0;
+  rain.options = []; rain.dom = []; rain.removed = {};
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+// 탭으로 게임 화면에 들어올 때 · 나갈 때
+function rainEnter(){
+  rainStopLoop();
+  rain.phase = 'ready'; rain.locked = false; rain.progress = 0;
+  rain.options = []; rain.dom = []; rain.removed = {};
+}
+function rainLeave(){
+  rainStopLoop();
+  rain.phase = 'ready'; rain.locked = false; rain.progress = 0;
+  rain.options = []; rain.dom = []; rain.removed = {};
+}
+
+function rainStartLoop(){
+  if (rain.rafId) return;
+  if (typeof requestAnimationFrame !== 'function') return;
+  rain.lastTs = 0;
+  rain.rafId = requestAnimationFrame(rainLoop);
+}
+function rainStopLoop(){
+  if (rain.rafId && typeof cancelAnimationFrame === 'function'){ try { cancelAnimationFrame(rain.rafId); } catch (e) {} }
+  rain.rafId = 0; rain.lastTs = 0;
+}
+function rainLoop(ts){
+  rain.rafId = 0;
+  if (rain.phase !== 'play' || view !== 'rain') return;
+  if (!rain.lastTs) rain.lastTs = ts;
+  var dt = (ts - rain.lastTs) / 1000;
+  rain.lastTs = ts;
+  if (dt < 0) dt = 0;
+  if (dt > 0.25) dt = 0.25;          // 탭을 오래 비웠다 돌아와도 갑자기 떨어지지 않게
+  rainAdvance(dt);
+  if (rain.phase === 'play') rain.rafId = requestAnimationFrame(rainLoop);
+}
+
+// dt(초)만큼 낙하 진행. progress 0→1 이면 바닥에 닿아 실패.
+function rainAdvance(dt){
+  if (rain.phase !== 'play' || rain.locked) return;
+  var dur = rainFallSeconds(rainLevel());
+  rain.progress += (Number(dt) || 0) / dur;
+  if (rain.progress >= 1){
+    rain.progress = 1;
+    rainPaint();
+    rainFail();
+    return;
+  }
+  rainPaint();
+}
+
+// 화면 요소에서 낙하 거리 재기
+function rainBind(){
+  rain.dom = [];
+  var stage = document.getElementById('rainStage');
+  var ground = document.getElementById('rainGround');
+  var viewEl = document.getElementById('view');
+  var stageH = (stage && stage.clientHeight) ? stage.clientHeight : RAIN_DEF_STAGE_H;
+  var groundH = (ground && ground.offsetHeight) ? ground.offsetHeight : RAIN_DEF_GROUND_H;
+  rain.metrics = { groundTop: Math.max(160, stageH - groundH), gap: RAIN_GAP, stageH: stageH };
+  var els = [];
+  try { if (viewEl && viewEl.querySelectorAll) els = viewEl.querySelectorAll('.rain-drop'); } catch (e) { els = []; }
+  for (var i = 0; i < els.length; i++){
+    var el = els[i];
+    var idx = parseInt(el.dataset ? el.dataset.i : el.getAttribute('data-i'), 10);
+    var row = parseInt(el.dataset ? el.dataset.row : el.getAttribute('data-row'), 10) || 0;
+    if (isNaN(idx)) continue;
+    rain.dom[idx] = { el: el, h: (el.offsetHeight || 44), row: row };
+  }
+  rainPaint();
+}
+
+function rainPaint(){
+  if (!rain.dom || !rain.dom.length) return;
+  var m = rain.metrics || { groundTop: 368, gap: RAIN_GAP };
+  for (var i = 0; i < rain.dom.length; i++){
+    var d = rain.dom[i];
+    if (!d || !d.el) continue;
+    var h = d.h || 44;
+    var y = -h + rain.progress * (m.groundTop + h);
+    if (d.row === 1) y -= m.gap;
+    d.el.style.transform = 'translate(-50%,' + Math.round(y * 10) / 10 + 'px)';
+  }
+}
+
+function rainUpdateHud(){
+  var sc = document.getElementById('rainScore'); if (sc) sc.textContent = rain.score;
+  var bar = document.getElementById('rainBar'); if (bar) bar.style.width = Math.round(rain.score / RAIN_WIN * 100) + '%';
+  var lv = document.getElementById('rainLevel'); if (lv) lv.textContent = '속도 ' + rainLevel() + '/10';
+}
+
+function rainShowMsg(text, kind){
+  var el = document.getElementById('rainMsg');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'rain-msg show ' + (kind || '');
+  if (rain.msgTimer) clearTimeout(rain.msgTimer);
+  rain.msgTimer = setTimeout(function(){ el.classList.remove('show'); }, 650);
+}
+
+// 단어 누르기. instant=true 면 다음 문제로 바로 넘어감(테스트용).
+function rainTapIndex(i, instant){
+  if (rain.phase !== 'play' || rain.locked) return 'ignored';
+  var o = (rain.options || [])[i];
+  if (!o || o.correct === undefined) return 'ignored';
+  if (!o.correct){
+    if (rain.removed && rain.removed[i]) return 'ignored';
+    rain.wrong++;
+    rain.removed[i] = true;
+    rainShowMsg('아깝다!', 'bad');
+    vibrate(12);
+    var badEl = rain.dom && rain.dom[i] ? rain.dom[i].el : null;
+    if (badEl){
+      badEl.classList.add('wrong');
+      setTimeout(function(){ if (badEl) badEl.classList.add('gone'); }, 380);
+    }
+    return 'wrong';
+  }
+  rain.locked = true;
+  rain.score++;
+  rainShowMsg('정답!', 'ok');
+  vibrate(18);
+  rainUpdateHud();
+  var okEl = rain.dom && rain.dom[i] ? rain.dom[i].el : null;
+  if (okEl) okEl.classList.add('pop');
+  var finish = rain.score >= RAIN_WIN;
+  if (instant){
+    if (finish) rainWin(); else rainNextWave();
+  } else {
+    setTimeout(function(){
+      if (rain.phase !== 'play') return;
+      if (finish) rainWin(); else rainNextWave();
+    }, 300);
+  }
+  return 'correct';
+}
+
+function rainNextWave(){
+  rain.qi++;
+  rain.locked = false;
+  rain.progress = 0;
+  rain.removed = {};
+  rain.dom = [];
+  if (rain.qi >= rain.targets.length){ rainWin(); return; }
+  rainPrepareWave();
+  render();
+  rainStartLoop();
+}
+
+function rainFail(){
+  rain.phase = 'fail';
+  rain.locked = false;
+  rainStopLoop();
+  vibrate([30, 40, 30]);
+  render();
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+}
+
+function rainWin(){
+  rain.phase = 'win';
+  rain.locked = false;
+  rainStopLoop();
+  var date = todayISO();
+  var already = rainCoinTaken(date);
+  rain.coinWon = rainAward(date);
+  rain.coinAlready = already || !rain.coinWon;
+  save();
+  try { fireConfetti(true); } catch (e) {}
+  vibrate([20, 40, 20]);
+  render();
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+}
+
+/* ---------- 단어 비 화면 ---------- */
+function viewRain(today){
+  if (!wordsReady()){
+    return '<section class="card"><div class="empty"><div class="kk" aria-hidden="true">' + kkyu('face') + '</div>' +
+      '<p>단어장을 불러오지 못했어요.<br>인터넷을 확인하고 다시 열어 주세요.</p></div></section>';
+  }
+  if (rain.phase === 'play') return rainPlayHTML(today);
+  if (rain.phase === 'win') return rainResultHTML(today, true);
+  if (rain.phase === 'fail') return rainResultHTML(today, false);
+  return rainReadyHTML(today);
+}
+
+function rainReadyHTML(today){
+  var info = rainPoolInfo();
+  var taken = rainCoinTaken(today);
+  var bal = Logic.balance(S);
+  var short = info.pool.filter(function(w){ return String(w.word).length <= 7; });
+  short = rainShuffle(short.slice()).slice(0, 3).map(function(w){ return w.word; });
+  var demo = ['apple', 'cloud', 'rain'];
+  for (var i = 0; short.length < 3; i++) short.push(demo[i % 3]);
+  return '<section class="rain-hero">' +
+      '<div class="rh-kkyu" aria-hidden="true">' + kkyu('cheer') + '</div>' +
+      '<h2>🌧️ 단어 비 내리기</h2>' +
+      '<p>하늘에서 떨어지는 영어 단어 중<br><b>한글 뜻에 맞는 단어</b>를 눌러 잡아요!</p>' +
+      '<div class="rain-hero-deco" aria-hidden="true">' +
+        '<span class="d1">' + esc(short[0]) + '</span>' +
+        '<span class="d2">' + esc(short[1]) + '</span>' +
+        '<span class="d3">' + esc(short[2]) + '</span>' +
+      '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-h" style="margin-bottom:10px"><div><h2>놀이 방법</h2>' +
+        '<p class="sub">10개를 맞히면 성공!</p></div>' +
+        '<span class="chip plain" style="pointer-events:none">🪙 지금 ' + num(bal) + '코인</span></div>' +
+      '<div class="rain-steps">' +
+        '<div class="rain-step"><span class="n">1</span><span>바닥에 나오는 <b>한글 뜻</b>을 먼저 읽어요</span></div>' +
+        '<div class="rain-step"><span class="n">2</span><span>하늘에서 떨어지는 <b>영어 단어</b> 중 정답을 눌러요</span></div>' +
+        '<div class="rain-step"><span class="n">3</span><span>10개를 다 맞히면 <b>코인 +1</b> · 점수가 오를수록 빨라져요!</span></div>' +
+      '</div>' +
+      '<div class="rain-pool">📚 <span>' + esc(rainPoolNote(info)) + '</span></div>' +
+      (taken
+        ? '<div class="banner" style="margin:0 0 12px">🪙 <span>오늘 게임 코인은 이미 받았어요! 그래도 재미있게 놀 수 있어요.</span></div>'
+        : '<div class="banner ok" style="margin:0 0 12px">🪙 <span>10개를 맞히면 오늘 처음 한 번 <b>코인 +1</b>을 받아요!</span></div>') +
+      '<button class="btn mint" data-act="rainStart">🌧️ 게임 시작!</button>' +
+      '<p class="note" style="text-align:center">틀린 단어를 눌러도 계속 할 수 있어요. 단어가 바닥에 닿으면 아쉽게 끝나요!</p>' +
+    '</section>';
+}
+
+function rainPlayHTML(today){
+  if (!rain.options || !rain.options.length) rainPrepareWave();
+  var level = rainLevel();
+  var q = rain.targets[rain.qi] || { meaning: '' };
+  var bubbles = (rain.options || []).map(function(o, i){
+    var wl = String(o.word).length;
+    var cls = 'rain-drop col' + (i % 4) + (wl >= 12 ? ' xlong' : (wl >= 10 ? ' long' : ''));
+    return '<button class="' + cls + '" data-act="rainTap" data-i="' + i + '" data-row="' + (o.row || 0) + '" ' +
+      'style="left:' + o.left + '%" aria-label="' + esc(o.word) + '"><span class="rw">' + esc(o.word) + '</span></button>';
+  }).join('');
+  return '<section class="rain-hud">' +
+      '<div class="rh-row">' +
+        '<div class="rh-prog"><span class="rh-num" id="rainScore">' + rain.score + '</span><span class="rh-slash">/ ' + RAIN_WIN + '</span></div>' +
+        '<div class="rh-mid"><div class="wbar rain-bar"><i id="rainBar" style="width:' + Math.round(rain.score / RAIN_WIN * 100) + '%"></i></div></div>' +
+        '<span class="rh-lv" id="rainLevel">속도 ' + level + '/10</span>' +
+        '<button class="chip plain rh-quit" data-act="rainQuit">그만하기</button>' +
+      '</div>' +
+      '<p class="rh-note">📚 ' + esc(rainRoundNote()) + '</p>' +
+    '</section>' +
+    '<div class="rain-stage" id="rainStage" role="group" aria-label="단어 비 게임 놀이터">' +
+      '<span class="rcloud c1" aria-hidden="true">☁️</span><span class="rcloud c2" aria-hidden="true">☁️</span><span class="rcloud c3" aria-hidden="true">☁️</span>' +
+      '<div class="rain-msg" id="rainMsg" aria-live="polite"></div>' +
+      bubbles +
+      '<div class="rain-ground" id="rainGround">' +
+        '<div class="rain-gcap">이 뜻에 맞는 영어 단어를 눌러요!</div>' +
+        '<div class="rain-meaning' + rainMeanClass(q.meaning) + '">' + esc(q.meaning) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<p class="rain-tip">💡 정답을 누르면 다음 단어가 내려와요 · 틀려도 계속!</p>';
+}
+
+function rainDotsHTML(score){
+  var out = '';
+  for (var i = 0; i < RAIN_WIN; i++) out += '<i class="' + (i < score ? 'on' : '') + '"></i>';
+  return '<div class="rain-dots" aria-hidden="true">' + out + '</div>';
+}
+
+function rainResultHTML(today, isWin){
+  var bal = Logic.balance(S);
+  var note = rainPoolNote({ studiedCount: rain.studiedCount, supplemented: rain.supplemented, pool: rain.pool });
+  if (isWin){
+    return '<section class="card">' +
+      '<div class="empty" style="padding:8px 8px 2px"><div class="kk" aria-hidden="true">' + kkyu('cheer') + '</div>' +
+        '<p style="font-size:17px;font-weight:800;color:#43395E;margin:10px 0 3px">성공! 10개를 모두 맞혔어요 🎉</p>' +
+        '<p class="sub" style="margin-bottom:0">단어 비 게임 완료 · 점수 ' + rain.score + ' / ' + RAIN_WIN +
+          (rain.wrong ? ' · 아깝다 ' + rain.wrong + '번' : ' · 한 번도 안 틀렸어요!') + '</p></div>' +
+      rainDotsHTML(rain.score) +
+      (rain.coinWon
+        ? '<div class="banner ok" style="margin-top:10px">🪙 <span><b>코인 +1</b>을 받았어요! 뀨뀨가 코인을 가져왔어요.</span></div>'
+        : '<div class="banner" style="margin-top:10px">🪙 <span>오늘 게임 코인은 이미 받았어요! 그래도 멋지게 해냈어요.</span></div>') +
+      '<div class="rain-pool" style="margin:12px 0 0">📚 <span>' + esc(note) + '</span></div>' +
+      '<div style="display:flex;gap:8px;margin-top:12px">' +
+        '<button class="btn ghost sm" data-act="rainStart">한 번 더 놀기</button>' +
+        '<button class="btn sm mint" data-act="tab" data-view="today">오늘로 가기</button>' +
+      '</div>' +
+      '<p class="note" style="text-align:center">지금 ' + num(bal) + '코인 · 1코인 = ' + won(COIN_WON) + '</p>' +
+    '</section>';
+  }
+  return '<section class="card">' +
+    '<div class="empty" style="padding:8px 8px 2px"><div class="kk" aria-hidden="true">' + kkyu('face') + '</div>' +
+      '<p style="font-size:17px;font-weight:800;color:#43395E;margin:10px 0 3px">아쉽다! 다시 도전!</p>' +
+      '<p class="sub" style="margin-bottom:0">단어가 바닥에 닿았어요 · 점수 ' + rain.score + ' / ' + RAIN_WIN + '</p></div>' +
+    rainDotsHTML(rain.score) +
+    '<button class="btn mint" style="margin-top:10px" data-act="rainStart">🌧️ 다시 도전!</button>' +
+    '<button class="btn ghost sm" style="margin-top:8px" data-act="rainHome">처음 화면으로</button>' +
+    '<p class="note" style="text-align:center">' + esc(note) + '</p>' +
   '</section>';
 }
 
@@ -3619,7 +4202,9 @@ document.addEventListener('click', function(ev){
 
   switch (act){
     case 'tab':
-      view = el.dataset.view; sheet = null;
+      var nv = el.dataset.view;
+      if (nv === 'rain') rainEnter(); else if (view === 'rain') rainLeave();
+      view = nv; sheet = null;
       if (view === 'words' && wmode !== 'quiz'){
         wdate = todayISO(); wmode = 'learn'; wi = 0; wflip = false; wfeedback = null; winput = '';
       }
@@ -3731,6 +4316,19 @@ document.addEventListener('click', function(ev){
 
     case 'delMission':
       delMission(el.dataset.mid); break;
+
+    /* ---------- 🌧️ 단어 비 게임 ---------- */
+    case 'rainStart':
+      rainStart(); break;
+
+    case 'rainTap':
+      rainTapIndex(parseInt(el.dataset.i, 10), false); break;
+
+    case 'rainQuit':
+      rainQuit(); break;
+
+    case 'rainHome':
+      rainHome(); break;
 
     /* ---------- 영단어 ---------- */
     case 'flip':
@@ -3857,7 +4455,7 @@ window.__kmc = {
   render: render,
   setDate: function(iso){ __testDate = iso; cursor = null; render(); },
   setView: function(v){ view = v; render(); },
-  reset: function(){ S = emptyState(); cursor = null; planWeek = null; planDay = null; sheet = null; words_reset(); save(); render(); },
+  reset: function(){ S = emptyState(); cursor = null; planWeek = null; planDay = null; sheet = null; words_reset(); rain_reset(); save(); render(); },
   words: {
     all: function(){ return WORD_LIST; },
     lessonOf: lessonOf,
@@ -3878,10 +4476,53 @@ window.__kmc = {
     type: function(v){ var e = document.getElementById('wans'); if (e){ e.value = v; winput = v; } return winput; },
     setInput: function(v){ winput = v; },
     startAt: function(i){ wi = i; wmode = 'quiz'; wfocus = true; render(); }
+  },
+  rain: {
+    win: RAIN_WIN,
+    seconds: RAIN_FALL_SECONDS,
+    level: rainLevel,
+    duration: rainFallSeconds,
+    optionCount: rainOptionCount,
+    start: rainStart,
+    quit: rainQuit,
+    home: rainHome,
+    answer: function(i){ return rainTapIndex(i, true); },
+    tap: function(i){ return rainTapIndex(i, false); },
+    tick: function(sec){ rainAdvance(Number(sec) || 0); },
+    studied: rainStudiedWords,
+    pool: rainPoolInfo,
+    poolNote: rainPoolNote,
+    coinTaken: rainCoinTaken,
+    award: rainAward,
+    state: function(){
+      var ci = -1;
+      (rain.options || []).forEach(function(o, i){ if (o.correct) ci = i; });
+      return {
+        phase: rain.phase, score: rain.score, wrong: rain.wrong, qi: rain.qi,
+        progress: rain.progress, locked: rain.locked, level: rainLevel(),
+        duration: rainFallSeconds(rainLevel()), options: (rain.options || []).length,
+        correctIndex: ci,
+        optionWords: (rain.options || []).map(function(o){ return o.word; }),
+        targetWord: rain.targets[rain.qi] ? rain.targets[rain.qi].word : null,
+        targetMeaning: rain.targets[rain.qi] ? rain.targets[rain.qi].meaning : null,
+        targets: rain.targets.map(function(t){ return t.word; }),
+        poolCount: rain.pool.length, studiedCount: rain.studiedCount, supplemented: rain.supplemented,
+        coinWon: rain.coinWon, coinAlready: rain.coinAlready
+      };
+    }
   }
 };
 
 function words_reset(){ S.words = { start: '', days: {}, v: 2 }; wmode = 'learn'; wdate = null; wi = 0; wflip = false; winput = ''; wfeedback = null; wcoinNow = false; }
+function rain_reset(){
+  rainStopLoop();
+  if (rain.msgTimer) clearTimeout(rain.msgTimer);
+  rain.phase = 'ready'; rain.score = 0; rain.wrong = 0; rain.qi = 0;
+  rain.targets = []; rain.pool = []; rain.studiedCount = 0; rain.supplemented = 0;
+  rain.options = []; rain.removed = {}; rain.progress = 0; rain.locked = false;
+  rain.dom = []; rain.coinWon = false; rain.coinAlready = false; rain.msgTimer = 0;
+  rain.metrics = { groundTop: RAIN_DEF_STAGE_H - RAIN_DEF_GROUND_H, gap: RAIN_GAP, stageH: RAIN_DEF_STAGE_H };
+}
 })();
 </script>
 </body>
