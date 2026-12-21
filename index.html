@@ -369,6 +369,7 @@ input{font:inherit}
 .rain-drop .rw{display:block;pointer-events:none}
 .rain-drop.long{font-size:15.5px;padding:10px 12px}
 .rain-drop.xlong{font-size:13.5px;padding:10px 10px}
+.rain-drop.num{font-size:23px;padding:10px 20px;font-variant-numeric:tabular-nums}
 .rain-drop.pop{z-index:6}
 .rain-drop.pop .rw{animation:rainPop .3s ease-out forwards}
 @keyframes rainPop{0%{transform:scale(1)}45%{transform:scale(1.22) rotate(-2deg)}100%{transform:scale(.3);opacity:0}}
@@ -386,9 +387,10 @@ input{font:inherit}
 .rain-meaning.sm{font-size:clamp(19px,5.6vw,24px)}
 .rain-meaning.xs{font-size:clamp(16px,4.8vw,20px)}
 .rain-meaning.xxs{font-size:clamp(14px,4.1vw,17px);line-height:1.28}
+.rain-meaning.math{font-size:clamp(23px,7vw,30px);letter-spacing:.4px;font-variant-numeric:tabular-nums}
 .rain-tip{font-size:11.5px;font-weight:750;color:#A79FBF;text-align:center;margin:10px 4px 0;line-height:1.45}
-.rain-dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
-.rain-dots i{width:16px;height:16px;border-radius:50%;background:#EFEAF9}
+.rain-dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px;padding:0 4px}
+.rain-dots i{width:12px;height:12px;border-radius:50%;background:#EFEAF9}
 .rain-dots i.on{background:linear-gradient(150deg,#63D6B4,#2FBF9B)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
@@ -2795,7 +2797,7 @@ function renderTabs(){
   var items = [
     { v: 'today',  i: '🏠', t: '오늘' },
     { v: 'words',  i: '📚', t: '영단어' },
-    { v: 'rain',   i: '🌧️', t: '단어 비' },
+    { v: 'rain',   i: '🌧️', t: '단어·<br>구구단 비' },
     { v: 'week',   i: '🗓️', t: '이번 주' },
     { v: 'wallet', i: '🪙', t: '코인' }
   ];
@@ -2873,8 +2875,8 @@ function viewToday(today){
 
   // 오늘의 단어 비 게임 안내
   out += '<button class="banner wbanner" style="margin:0 0 14px" data-act="tab" data-view="rain">🌧️ <span>' +
-    (rainCoinTaken(today) ? '<b>오늘의 단어 비 게임 완료!</b> 한 번 더 놀러 가기'
-                          : '<b>단어 비 게임</b> · 떨어지는 영어 단어 잡기 · 10개 맞히면 코인 +1') +
+    (rainCoinTaken(today) ? '<b>오늘의 단어·구구단 비 게임 완료!</b> 한 번 더 놀러 가기'
+                          : '<b>단어·구구단 비 게임</b> · 떨어지는 단어·구구단 잡기 · 20개 맞히면 코인 +1') +
     '</span></button>';
 
   // 오늘의 미션
@@ -3282,8 +3284,8 @@ function viewWords(today){
   if (wmode === 'quiz') return head + wordQuizHTML(date, today);
   if (wmode === 'result') return head + wordResultHTML(date, today);
   var rainBanner = '<button class="banner wbanner" style="margin:0 0 14px" data-act="tab" data-view="rain">🌧️ <span>' +
-    (rainCoinTaken(today) ? '<b>단어 비 게임</b> · 오늘 게임 코인 완료! 한 번 더 놀러 가기'
-                          : '<b>단어 비 게임</b> · 오늘 공부한 단어로 떨어지는 단어 잡기 · 10개 맞히면 코인 +1') +
+    (rainCoinTaken(today) ? '<b>단어·구구단 비 게임</b> · 오늘 게임 코인 완료! 한 번 더 놀러 가기'
+                          : '<b>단어·구구단 비 게임</b> · 공부한 단어 + 구구단 20문제 · 다 맞히면 코인 +1') +
     '</span></button>';
   return head + rainBanner + wordCardsHTML(date, today) + wordListHTML(date, today) + wordReviewHTML(today);
 }
@@ -3441,14 +3443,18 @@ function wordReviewHTML(today){
 }
 
 /* ========================================================================
-   🌧️ 단어 비 게임 — 공부한 단어로 떨어지는 영어 단어 잡기
-   · 바닥(ground)에 한글 뜻, 하늘에서 영어 단어 3~4개가 떨어짐
+   🌧️ 단어·구구단 비 게임 — 공부한 영어 단어 + 구구단(2~12단) 20문제
+   · 매 판 영어 단어 10문제 + 구구단 10문제를 섞어서 20문제
+   · 바닥(ground)에 한글 뜻 또는 구구단 식(12 × 7 = ?)이 나오고, 하늘에서 보기 3~4개가 떨어짐
    · 정답을 누르면 +1점(다음 문제) · 틀리면 '아깝다!' 하고 계속
-   · 점수가 오를수록 낙하 속도가 빨라짐(1단계 12초 → 10단계 4.4초)
-   · 10개를 맞히면 성공 · 하루 한 번 코인 +1(기존 코인 장부에 type:'rain')
+   · 점수가 오를수록 낙하 속도가 빨라짐(1단계 12초 → 20단계 4.4초)
+   · 20문제를 맞히면 성공 · 하루 한 번 코인 +1(기존 코인 장부에 type:'rain')
    ======================================================================== */
-var RAIN_WIN = 10;
-var RAIN_FALL_SECONDS = [12, 10.8, 9.7, 8.7, 7.8, 7.0, 6.3, 5.6, 5.0, 4.4];
+var RAIN_WIN = 20;
+var RAIN_WORD_COUNT = 10;   // 매 판 영어 단어 문제 수
+var RAIN_MATH_COUNT = 10;   // 매 판 구구단 문제 수
+var RAIN_OPTION_SWITCH = 8; // 1~8번째 문제는 보기 3개, 9~20번째는 4개
+var RAIN_FALL_SECONDS = [12, 11.5, 11, 10.5, 10, 9.5, 9, 8.5, 8, 7.5, 7.1, 6.7, 6.3, 5.9, 5.5, 5.2, 4.9, 4.7, 4.5, 4.4];
 var RAIN_GAP = 62;         // 뒤쪽 줄이 위에서 출발하는 간격(px)
 var RAIN_DEF_STAGE_H = 480; // 레이아웃을 잴 수 없을 때(테스트) 쓰는 기본값
 var RAIN_DEF_GROUND_H = 112;
@@ -3469,6 +3475,67 @@ function rainShuffle(a){
     var t = a[i]; a[i] = a[j]; a[j] = t;
   }
   return a;
+}
+
+// 구구단 한 문제 (a단 × b) — 정답 숫자를 word에도 담아 보기·상태 훅에서 함께 쓴다
+function rainMathTarget(a, b){
+  var ans = a * b;
+  return { kind: 'math', a: a, b: b, answer: ans, word: String(ans), meaning: '',
+           prompt: a + ' × ' + b + ' = ?' };
+}
+
+// 한 판에 쓸 구구단 10문제: 10·11·12단에서 각각 하나씩 + 10~12단에서 하나 더, 나머지 6개는 2~9단
+// 같은 문제(a × b)는 한 판에 두 번 나오지 않는다
+function rainMathTargets(){
+  var picked = [];
+  for (var a = 10; a <= 12; a++){
+    var row = [];
+    for (var b = 1; b <= 9; b++) row.push({ a: a, b: b });
+    rainShuffle(row);
+    picked.push(row[0]);
+  }
+  var extra = [];
+  for (var a2 = 10; a2 <= 12; a2++){
+    for (var b2 = 1; b2 <= 9; b2++){
+      var same = false;
+      for (var p = 0; p < picked.length; p++) if (picked[p].a === a2 && picked[p].b === b2) same = true;
+      if (!same) extra.push({ a: a2, b: b2 });
+    }
+  }
+  rainShuffle(extra);
+  picked.push(extra[0]);
+  var low = [];
+  for (var a3 = 2; a3 <= 9; a3++) for (var b3 = 1; b3 <= 9; b3++) low.push({ a: a3, b: b3 });
+  rainShuffle(low);
+  for (var i = 0; picked.length < RAIN_MATH_COUNT; i++) picked.push(low[i]);
+  return picked.map(function(p){ return rainMathTarget(p.a, p.b); });
+}
+
+// 구구단 오답 숫자: 가까운 곱셈 결과((a±1)×b, a×(b±1)) 우선, 모자라면 정답 ±1~10
+// 모두 양의 정수 · 정답과 겹치지 않고 보기끼리도 겹치지 않는다
+function rainMathWrongs(t, need){
+  var a = Number(t.a) || 0, b = Number(t.b) || 0, ans = Number(t.answer);
+  if (!ans) ans = a * b;
+  var out = [];
+  function push(n){ if (n > 0 && n !== ans && out.indexOf(n) < 0) out.push(n); }
+  var mult = [(a - 1) * b, (a + 1) * b, a * (b - 1), a * (b + 1)];
+  rainShuffle(mult);
+  for (var i = 0; i < mult.length && out.length < need; i++) push(mult[i]);
+  var near = [];
+  for (var d = 1; d <= 10; d++){ near.push(ans - d); near.push(ans + d); }
+  rainShuffle(near);
+  for (var j = 0; j < near.length && out.length < need; j++) push(near[j]);
+  return out;
+}
+
+// 한 판 20문제: 단어 풀에서 고른 영어 단어 10문제 + 구구단 10문제를 섞어서
+function rainBuildTargets(pool){
+  var picked = rainShuffle((pool || []).slice()).slice(0, RAIN_WORD_COUNT);
+  var words = picked.map(function(w){
+    return { kind: 'word', word: w.word, meaning: w.meaning, prompt: w.meaning,
+             stage: w.stage, lesson: w.lesson, fallback: !!w.fallback };
+  });
+  return rainShuffle(words.concat(rainMathTargets()));
 }
 
 // 공부한(한번이라도 맞힌 · 완료한) 날의 단어 모음 — 최근 날짜부터
@@ -3498,7 +3565,7 @@ function rainPoolInfo(){
   var studied = rainStudiedWords();
   var pool = studied.slice();
   var supplemented = 0;
-  if (pool.length < RAIN_WIN){
+  if (pool.length < RAIN_WORD_COUNT){
     var seen = {};
     pool.forEach(function(w){ seen[String(w.word).toLowerCase()] = 1; });
     var extra = [];
@@ -3509,7 +3576,7 @@ function rainPoolInfo(){
       extra.push(w);
     }
     extra = rainShuffle(extra);
-    for (var j = 0; j < extra.length && pool.length < RAIN_WIN; j++){
+    for (var j = 0; j < extra.length && pool.length < RAIN_WORD_COUNT; j++){
       pool.push({ word: extra[j].word, meaning: extra[j].meaning, stage: 0, fallback: true });
       supplemented++;
     }
@@ -3525,12 +3592,13 @@ function rainPoolNote(info){
   if (info.supplemented > 0){
     return '공부한 단어 ' + info.studiedCount + '개 + 기본 단어 ' + info.supplemented + '개 보충';
   }
-  return '공부한 단어 ' + info.studiedCount + '개로 도전! (10개를 골라 나와요)';
+  return '공부한 단어 ' + info.studiedCount + '개로 도전! (' + RAIN_WORD_COUNT + '개를 골라 나와요)';
 }
 function rainRoundNote(){
-  if (!rain.studiedCount) return '초등 기본 단어 ' + rain.pool.length + '개로 놀고 있어요';
-  if (rain.supplemented > 0) return '공부한 단어 ' + rain.studiedCount + '개 + 기본 단어 ' + rain.supplemented + '개 보충';
-  return '공부한 단어 ' + rain.studiedCount + '개 중 10개';
+  var mathNote = ' + 구구단 ' + RAIN_MATH_COUNT + '문제';
+  if (!rain.studiedCount) return '초등 기본 단어 ' + rain.pool.length + '개' + mathNote;
+  if (rain.supplemented > 0) return '공부한 단어 ' + rain.studiedCount + '개 + 기본 단어 ' + rain.supplemented + '개' + mathNote;
+  return '공부한 단어 ' + rain.studiedCount + '개 중 ' + RAIN_WORD_COUNT + '개' + mathNote;
 }
 
 // 오늘 게임 코인을 이미 받았는지
@@ -3542,12 +3610,12 @@ function rainCoinTaken(date){
   return false;
 }
 
-// 10개 완성 → 코인 +1 (하루 한 번만 · 기존 코인 장부에 함께 기록)
+// 20문제 완성 → 코인 +1 (하루 한 번만 · 기존 코인 장부에 함께 기록)
 function rainAward(date){
   if (date !== todayISO()) return false;
   if (rainCoinTaken(date)) return false;
   S.ledger.push({ id: uid(), at: stampNow(), type: 'rain', amount: 1,
-                  label: '단어 비 게임 10개 완성', dateKey: date });
+                  label: '단어·구구단 비 게임 ' + RAIN_WIN + '개 완성', dateKey: date });
   return true;
 }
 
@@ -3556,7 +3624,7 @@ function rainFallSeconds(level){
   level = Math.max(1, Math.min(RAIN_WIN, Number(level) || rainLevel()));
   return RAIN_FALL_SECONDS[level - 1];
 }
-function rainOptionCount(level){ return (Number(level) || rainLevel()) <= 4 ? 3 : 4; }
+function rainOptionCount(level){ return (Number(level) || rainLevel()) <= RAIN_OPTION_SWITCH ? 3 : 4; }
 
 function rainMeanClass(m){
   var n = String(m || '').length;
@@ -3566,28 +3634,35 @@ function rainMeanClass(m){
   return ' xxs';
 }
 
-// 다음 문제의 떨어지는 단어들 구성(정답 1 + 오답 2~3)
+// 다음 문제의 떨어지는 보기 구성 — 영어 단어는 정답 1 + 오답 2~3개, 구구단은 정답 숫자 1 + 오답 숫자 2~3개
 function rainPrepareWave(){
   var target = rain.targets[rain.qi];
   if (!target){ rain.options = []; return; }
   var level = rainLevel();
   var want = rainOptionCount(level);
-  var opts = [{ word: target.word, meaning: target.meaning, correct: true }];
-  var tkey = String(target.word).toLowerCase();
-  var tmean = normAns(target.meaning);
-  var cands = [];
-  for (var c = 0; c < rain.pool.length; c++){
-    var w = rain.pool[c];
-    if (String(w.word).toLowerCase() === tkey) continue;
-    if (normAns(w.meaning) === tmean) continue;
-    cands.push(w);
-  }
-  cands = rainShuffle(cands);
-  for (var k = 0; k < cands.length && opts.length < want; k++){
-    var dup = false;
-    for (var j = 0; j < opts.length; j++) if (String(opts[j].word).toLowerCase() === String(cands[k].word).toLowerCase()) dup = true;
-    if (dup) continue;
-    opts.push({ word: cands[k].word, meaning: cands[k].meaning, correct: false });
+  var opts, cands;
+  if (target.kind === 'math'){
+    opts = [{ word: String(target.answer), correct: true, num: true }];
+    var wrongs = rainMathWrongs(target, want - 1);
+    for (var m = 0; m < wrongs.length; m++) opts.push({ word: String(wrongs[m]), correct: false, num: true });
+  } else {
+    opts = [{ word: target.word, meaning: target.meaning, correct: true }];
+    var tkey = String(target.word).toLowerCase();
+    var tmean = normAns(target.meaning);
+    cands = [];
+    for (var c = 0; c < rain.pool.length; c++){
+      var w = rain.pool[c];
+      if (String(w.word).toLowerCase() === tkey) continue;
+      if (normAns(w.meaning) === tmean) continue;
+      cands.push(w);
+    }
+    cands = rainShuffle(cands);
+    for (var k = 0; k < cands.length && opts.length < want; k++){
+      var dup = false;
+      for (var j = 0; j < opts.length; j++) if (String(opts[j].word).toLowerCase() === String(cands[k].word).toLowerCase()) dup = true;
+      if (dup) continue;
+      opts.push({ word: cands[k].word, meaning: cands[k].meaning, correct: false });
+    }
   }
   opts = rainShuffle(opts);
   // 줄 배치: 3개 → 앞줄 2 + 뒷줄 1 · 4개 → 앞줄 2 + 뒷줄 2
@@ -3614,8 +3689,8 @@ function rainStart(){
   rain.pool = info.pool;
   rain.studiedCount = info.studiedCount;
   rain.supplemented = info.supplemented;
-  rain.targets = rainShuffle(info.pool.slice()).slice(0, RAIN_WIN);
-  if (rain.targets.length < RAIN_WIN){ toast('단어가 부족해요'); return; }
+  rain.targets = rainBuildTargets(info.pool);
+  if (rain.targets.length < RAIN_WIN){ toast('문제가 부족해요'); return; }
   rain.score = 0; rain.wrong = 0; rain.qi = 0;
   rain.phase = 'play'; rain.locked = false; rain.progress = 0;
   rain.coinWon = false; rain.coinAlready = false; rain.removed = {}; rain.dom = [];
@@ -3727,7 +3802,7 @@ function rainPaint(){
 function rainUpdateHud(){
   var sc = document.getElementById('rainScore'); if (sc) sc.textContent = rain.score;
   var bar = document.getElementById('rainBar'); if (bar) bar.style.width = Math.round(rain.score / RAIN_WIN * 100) + '%';
-  var lv = document.getElementById('rainLevel'); if (lv) lv.textContent = '속도 ' + rainLevel() + '/10';
+  var lv = document.getElementById('rainLevel'); if (lv) lv.textContent = '속도 ' + rainLevel() + '/' + RAIN_WIN;
 }
 
 function rainShowMsg(text, kind){
@@ -3834,61 +3909,65 @@ function rainReadyHTML(today){
   for (var i = 0; short.length < 3; i++) short.push(demo[i % 3]);
   return '<section class="rain-hero">' +
       '<div class="rh-kkyu" aria-hidden="true">' + kkyu('cheer') + '</div>' +
-      '<h2>🌧️ 단어 비 내리기</h2>' +
-      '<p>하늘에서 떨어지는 영어 단어 중<br><b>한글 뜻에 맞는 단어</b>를 눌러 잡아요!</p>' +
+      '<h2>🌧️ 단어·구구단 비 내리기</h2>' +
+      '<p>하늘에서 떨어지는 영어 단어·숫자 중<br><b>한글 뜻에 맞는 단어</b>나 <b>구구단 정답</b>을 눌러 잡아요!</p>' +
       '<div class="rain-hero-deco" aria-hidden="true">' +
         '<span class="d1">' + esc(short[0]) + '</span>' +
-        '<span class="d2">' + esc(short[1]) + '</span>' +
-        '<span class="d3">' + esc(short[2]) + '</span>' +
+        '<span class="d2">9 × 8</span>' +
+        '<span class="d3">' + esc(short[1]) + '</span>' +
       '</div>' +
     '</section>' +
     '<section class="card">' +
       '<div class="card-h" style="margin-bottom:10px"><div><h2>놀이 방법</h2>' +
-        '<p class="sub">10개를 맞히면 성공!</p></div>' +
+        '<p class="sub">영어단어 + 구구단(2~12단) 20문제 · 다 맞히면 성공!</p></div>' +
         '<span class="chip plain" style="pointer-events:none">🪙 지금 ' + num(bal) + '코인</span></div>' +
       '<div class="rain-steps">' +
-        '<div class="rain-step"><span class="n">1</span><span>바닥에 나오는 <b>한글 뜻</b>을 먼저 읽어요</span></div>' +
-        '<div class="rain-step"><span class="n">2</span><span>하늘에서 떨어지는 <b>영어 단어</b> 중 정답을 눌러요</span></div>' +
-        '<div class="rain-step"><span class="n">3</span><span>10개를 다 맞히면 <b>코인 +1</b> · 점수가 오를수록 빨라져요!</span></div>' +
+        '<div class="rain-step"><span class="n">1</span><span>바닥에 나오는 <b>한글 뜻</b> 또는 <b>구구단 문제</b>를 먼저 읽어요</span></div>' +
+        '<div class="rain-step"><span class="n">2</span><span>하늘에서 떨어지는 <b>영어 단어·숫자</b> 중 정답을 눌러요</span></div>' +
+        '<div class="rain-step"><span class="n">3</span><span>20문제를 다 맞히면 <b>코인 +1</b> · 갈수록 빨라져요!</span></div>' +
       '</div>' +
-      '<div class="rain-pool">📚 <span>' + esc(rainPoolNote(info)) + '</span></div>' +
+      '<div class="rain-pool">📚 <span>' + esc(rainPoolNote(info)) + ' · 구구단 2~12단 ' + RAIN_MATH_COUNT + '문제</span></div>' +
       (taken
         ? '<div class="banner" style="margin:0 0 12px">🪙 <span>오늘 게임 코인은 이미 받았어요! 그래도 재미있게 놀 수 있어요.</span></div>'
-        : '<div class="banner ok" style="margin:0 0 12px">🪙 <span>10개를 맞히면 오늘 처음 한 번 <b>코인 +1</b>을 받아요!</span></div>') +
+        : '<div class="banner ok" style="margin:0 0 12px">🪙 <span>20문제를 맞히면 오늘 처음 한 번 <b>코인 +1</b>을 받아요!</span></div>') +
       '<button class="btn mint" data-act="rainStart">🌧️ 게임 시작!</button>' +
-      '<p class="note" style="text-align:center">틀린 단어를 눌러도 계속 할 수 있어요. 단어가 바닥에 닿으면 아쉽게 끝나요!</p>' +
+      '<p class="note" style="text-align:center">틀린 보기를 눌러도 계속 할 수 있어요. 문제가 바닥에 닿으면 아쉽게 끝나요!</p>' +
     '</section>';
 }
 
 function rainPlayHTML(today){
   if (!rain.options || !rain.options.length) rainPrepareWave();
   var level = rainLevel();
-  var q = rain.targets[rain.qi] || { meaning: '' };
+  var q = rain.targets[rain.qi] || { kind: 'word', meaning: '' };
+  var isMath = q.kind === 'math';
+  var prompt = isMath ? (q.a + ' × ' + q.b + ' = ?') : q.meaning;
+  var gcap = isMath ? '정답 숫자를 눌러요!' : '이 뜻에 맞는 영어 단어를 눌러요!';
   var bubbles = (rain.options || []).map(function(o, i){
-    var wl = String(o.word).length;
-    var cls = 'rain-drop col' + (i % 4) + (wl >= 12 ? ' xlong' : (wl >= 10 ? ' long' : ''));
+    var txt = String(o.word);
+    var wl = txt.length;
+    var cls = 'rain-drop col' + (i % 4) + (o.num ? ' num' : '') + (wl >= 12 ? ' xlong' : (wl >= 10 ? ' long' : ''));
     return '<button class="' + cls + '" data-act="rainTap" data-i="' + i + '" data-row="' + (o.row || 0) + '" ' +
-      'style="left:' + o.left + '%" aria-label="' + esc(o.word) + '"><span class="rw">' + esc(o.word) + '</span></button>';
+      'style="left:' + o.left + '%" aria-label="' + esc(txt) + '"><span class="rw">' + esc(txt) + '</span></button>';
   }).join('');
   return '<section class="rain-hud">' +
       '<div class="rh-row">' +
         '<div class="rh-prog"><span class="rh-num" id="rainScore">' + rain.score + '</span><span class="rh-slash">/ ' + RAIN_WIN + '</span></div>' +
         '<div class="rh-mid"><div class="wbar rain-bar"><i id="rainBar" style="width:' + Math.round(rain.score / RAIN_WIN * 100) + '%"></i></div></div>' +
-        '<span class="rh-lv" id="rainLevel">속도 ' + level + '/10</span>' +
+        '<span class="rh-lv" id="rainLevel">속도 ' + level + '/' + RAIN_WIN + '</span>' +
         '<button class="chip plain rh-quit" data-act="rainQuit">그만하기</button>' +
       '</div>' +
       '<p class="rh-note">📚 ' + esc(rainRoundNote()) + '</p>' +
     '</section>' +
-    '<div class="rain-stage" id="rainStage" role="group" aria-label="단어 비 게임 놀이터">' +
+    '<div class="rain-stage" id="rainStage" role="group" aria-label="단어·구구단 비 게임 놀이터">' +
       '<span class="rcloud c1" aria-hidden="true">☁️</span><span class="rcloud c2" aria-hidden="true">☁️</span><span class="rcloud c3" aria-hidden="true">☁️</span>' +
       '<div class="rain-msg" id="rainMsg" aria-live="polite"></div>' +
       bubbles +
       '<div class="rain-ground" id="rainGround">' +
-        '<div class="rain-gcap">이 뜻에 맞는 영어 단어를 눌러요!</div>' +
-        '<div class="rain-meaning' + rainMeanClass(q.meaning) + '">' + esc(q.meaning) + '</div>' +
+        '<div class="rain-gcap">' + gcap + '</div>' +
+        '<div class="rain-meaning' + (isMath ? ' math' : rainMeanClass(q.meaning)) + '">' + esc(prompt) + '</div>' +
       '</div>' +
     '</div>' +
-    '<p class="rain-tip">💡 정답을 누르면 다음 단어가 내려와요 · 틀려도 계속!</p>';
+    '<p class="rain-tip">💡 정답을 누르면 다음 문제가 내려와요 · 틀려도 계속!</p>';
 }
 
 function rainDotsHTML(score){
@@ -3903,8 +3982,8 @@ function rainResultHTML(today, isWin){
   if (isWin){
     return '<section class="card">' +
       '<div class="empty" style="padding:8px 8px 2px"><div class="kk" aria-hidden="true">' + kkyu('cheer') + '</div>' +
-        '<p style="font-size:17px;font-weight:800;color:#43395E;margin:10px 0 3px">성공! 10개를 모두 맞혔어요 🎉</p>' +
-        '<p class="sub" style="margin-bottom:0">단어 비 게임 완료 · 점수 ' + rain.score + ' / ' + RAIN_WIN +
+        '<p style="font-size:17px;font-weight:800;color:#43395E;margin:10px 0 3px">성공! ' + RAIN_WIN + '개를 모두 맞혔어요 🎉</p>' +
+        '<p class="sub" style="margin-bottom:0">단어·구구단 비 게임 완료 · 점수 ' + rain.score + ' / ' + RAIN_WIN +
           (rain.wrong ? ' · 아깝다 ' + rain.wrong + '번' : ' · 한 번도 안 틀렸어요!') + '</p></div>' +
       rainDotsHTML(rain.score) +
       (rain.coinWon
@@ -3921,7 +4000,7 @@ function rainResultHTML(today, isWin){
   return '<section class="card">' +
     '<div class="empty" style="padding:8px 8px 2px"><div class="kk" aria-hidden="true">' + kkyu('face') + '</div>' +
       '<p style="font-size:17px;font-weight:800;color:#43395E;margin:10px 0 3px">아쉽다! 다시 도전!</p>' +
-      '<p class="sub" style="margin-bottom:0">단어가 바닥에 닿았어요 · 점수 ' + rain.score + ' / ' + RAIN_WIN + '</p></div>' +
+      '<p class="sub" style="margin-bottom:0">문제가 바닥에 닿았어요 · 점수 ' + rain.score + ' / ' + RAIN_WIN + '</p></div>' +
     rainDotsHTML(rain.score) +
     '<button class="btn mint" style="margin-top:10px" data-act="rainStart">🌧️ 다시 도전!</button>' +
     '<button class="btn ghost sm" style="margin-top:8px" data-act="rainHome">처음 화면으로</button>' +
@@ -4479,6 +4558,8 @@ window.__kmc = {
   },
   rain: {
     win: RAIN_WIN,
+    wordCount: RAIN_WORD_COUNT,
+    mathCount: RAIN_MATH_COUNT,
     seconds: RAIN_FALL_SECONDS,
     level: rainLevel,
     duration: rainFallSeconds,
@@ -4492,20 +4573,31 @@ window.__kmc = {
     studied: rainStudiedWords,
     pool: rainPoolInfo,
     poolNote: rainPoolNote,
+    roundNote: rainRoundNote,
+    mathTargets: rainMathTargets,
+    mathWrongs: rainMathWrongs,
+    buildTargets: rainBuildTargets,
     coinTaken: rainCoinTaken,
     award: rainAward,
     state: function(){
       var ci = -1;
       (rain.options || []).forEach(function(o, i){ if (o.correct) ci = i; });
+      var t = rain.targets[rain.qi] || null;
+      var isMath = !!(t && t.kind === 'math');
       return {
         phase: rain.phase, score: rain.score, wrong: rain.wrong, qi: rain.qi,
         progress: rain.progress, locked: rain.locked, level: rainLevel(),
         duration: rainFallSeconds(rainLevel()), options: (rain.options || []).length,
         correctIndex: ci,
-        optionWords: (rain.options || []).map(function(o){ return o.word; }),
-        targetWord: rain.targets[rain.qi] ? rain.targets[rain.qi].word : null,
-        targetMeaning: rain.targets[rain.qi] ? rain.targets[rain.qi].meaning : null,
+        optionWords: (rain.options || []).map(function(o){ return String(o.word); }),
+        kind: t ? (t.kind || 'word') : null,
+        targetWord: t ? t.word : null,
+        targetMeaning: t ? t.meaning : null,
+        targetPrompt: t ? (isMath ? (t.a + ' × ' + t.b + ' = ?') : t.meaning) : null,
+        targetAnswer: t ? (isMath ? t.answer : t.word) : null,
+        targetNum: isMath ? { a: t.a, b: t.b } : null,
         targets: rain.targets.map(function(t){ return t.word; }),
+        targetKinds: rain.targets.map(function(t){ return t.kind || 'word'; }),
         poolCount: rain.pool.length, studiedCount: rain.studiedCount, supplemented: rain.supplemented,
         coinWon: rain.coinWon, coinAlready: rain.coinAlready
       };
