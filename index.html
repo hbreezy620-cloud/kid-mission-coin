@@ -2715,7 +2715,7 @@ function kkStar(cx, cy, r, fill){
   return '<path d="M' + p + ' Z" fill="' + fill + '"/>';
 }
 function kkSparkle(cx, cy, r, fill){
-  var k = (r * 0.2).toFixed(2);
+  var k = r * 0.2;
   return '<path d="M' + cx + ' ' + (cy - r) + ' Q' + (cx + k) + ' ' + (cy - k) + ' ' + (cx + r) + ' ' + cy +
     ' Q' + (cx + k) + ' ' + (cy + k) + ' ' + cx + ' ' + (cy + r) +
     ' Q' + (cx - k) + ' ' + (cy + k) + ' ' + (cx - r) + ' ' + cy +
